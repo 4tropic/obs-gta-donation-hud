@@ -1,0 +1,47 @@
+name: Build OBS Plugin (Windows x64)
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Zig
+        uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: 0.13.0
+
+      - name: Build gta-donation-hud.dll
+        shell: pwsh
+        run: |
+          ./build.ps1 -ZigExe "zig"
+
+      - name: Package release archive
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release/gta-donation-hud/bin/64bit | Out-Null
+          Copy-Item dist/gta-donation-hud.dll release/gta-donation-hud/bin/64bit/
+          Copy-Item install_plugin.bat release/
+          Compress-Archive -Path release/gta-donation-hud, release/install_plugin.bat -DestinationPath gta-donation-hud-windows-x64.zip -Force
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gta-donation-hud-windows-x64
+          path: gta-donation-hud-windows-x64.zip
+
+      - name: Attach to GitHub Release (on tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: gta-donation-hud-windows-x64.zip
