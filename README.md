@@ -14,6 +14,12 @@
 
 </div>
 
+### Preview / Как это выглядит
+
+| Без общего баланса / Without stream balance | С общим балансом / With stream balance |
+| :---: | :---: |
+| ![Without balance](docs/preview-without-balance.png) | ![With balance](docs/preview-with-balance.png) |
+
 ---
 
 ## 🇷🇺 Русский
