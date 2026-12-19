@@ -1,0 +1,13 @@
+_deps/
+build/
+dist/
+out/
+*.zip
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+__pycache__/
+.vs/
+.vscode/
